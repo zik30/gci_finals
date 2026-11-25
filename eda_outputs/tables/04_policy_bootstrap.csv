@@ -1,0 +1,10 @@
+quantity,point,boot_mean,ci_low,ci_high,share_boot_gt0
+"churners reached, A. Window only",5825.0,5825.608,5724.95,5921.05,
+"churners reached, B. Model only",8026.0,8021.149,7947.0,8099.0,
+"churners reached, C. Triggers + model",7410.0,7409.72,7323.0,7499.0,
+"churners reached, D. Window + model",7086.0,7088.158,6996.975,7182.05,
+C - B churners reached (k=10%),-616.0,-611.429,-697.025,-524.0,0.0
+D - B churners reached (k=10%),-940.0,-932.991,-1040.0,-831.975,0.0
+A - B churners reached (k=10%),-2201.0,-2195.541,-2309.0,-2080.925,0.0
+"C - B churned monthly revenue reached, $ (k=10%)",-17606.198333356995,-17184.893678357974,-24928.561666681377,-8694.551354305375,0.0
+"D - B churned monthly revenue reached, $ (k=10%)",12269.266666597978,12734.801512430044,3671.975207914773,22998.826333369143,0.998

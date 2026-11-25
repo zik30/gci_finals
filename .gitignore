@@ -1,3 +1,4 @@
 docs/
 .venv/
 backups/
+__pycache__/
