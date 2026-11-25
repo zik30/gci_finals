@@ -1,0 +1,13 @@
+feature,auc,median_stay,median_churn,pct_missing
+drop_vce_Mean,0.4865,3.0,3.0,0.0
+blck_vce_Mean,0.4837,1.0,1.0,0.0
+drop_blk_Mean,0.4811,5.6667,5.3333,0.0
+unan_vce_Mean,0.4715,16.6667,14.6667,0.0
+custcare_Mean,0.4707,0.0,0.0,0.0
+cc_mou_Mean,0.4718,0.0,0.0,0.0
+drop_rate,0.5219,0.0314,0.0338,8.169
+block_rate,0.5043,0.0115,0.0119,8.169
+dropblk_rate,0.5203,0.0536,0.0565,8.16
+unan_rate,0.5059,0.1727,0.1742,8.169
+complete_rate,0.4816,0.7702,0.7644,8.16
+care_per_100calls,0.4792,0.0665,0.0,8.16

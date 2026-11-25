@@ -1,0 +1,30 @@
+{
+  "n_cells": 46,
+  "target": "churn (left 31-60 days after observation date)",
+  "join": "record.merge(client, on='Customer_ID', how='inner')",
+  "drop_cols": [
+    "'Customer_ID'"
+  ],
+  "encoding": "LabelEncoder on astype(str) for object columns (NaN -> 'nan' category)",
+  "split": "train_test_split(     X, y, test_size=0.3, random_state=42, stratify=y )",
+  "model": "XGBClassifier(     n_estimators=300,     learning_rate=0.05,     max_depth=6,     eval_metric='logloss',     random_state=42, )",
+  "metrics_imported": "accuracy_score, confusion_matrix",
+  "reported_accuracy": "0.6368",
+  "reported_class_balance": [
+    [
+      "50438",
+      "49562"
+    ]
+  ],
+  "reported_eqpdays_means": [
+    [
+      "stayed",
+      "363.3"
+    ],
+    [
+      "churned",
+      "421.1"
+    ]
+  ],
+  "importance": "plot_importance(importance_type='gain', top 15)"
+}

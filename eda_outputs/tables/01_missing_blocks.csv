@@ -1,0 +1,6 @@
+n_cols,n_rows_missing,churn_if_missing,churn_if_present,cols
+3,2839,0.40225431489961255,0.4983481026337728,avg6mou;avg6qty;avg6rev
+11,1732,0.47863741339491916,0.4959193226686205,truck;rv;kid11_15;kid16_17;marital;forgntvl;creditcd;kid0_2;kid3_5;kid6_10;ethnic
+2,891,0.7609427609427609,0.4932347213673834,change_mou;change_rev
+9,357,0.6862745098039216,0.49493692482161317,da_Mean;totmrc_Mean;ovrmou_Mean;ovrrev_Mean;datovr_Mean;vceovr_Mean;rev_Mean;mou_Mean;roam_Mean
+5,1,0.0,0.4956249562495625,refurb_new;eqpdays;phones;dualband;models

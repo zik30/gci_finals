@@ -1,0 +1,18 @@
+check,n,pct_match_2pct,median_abs_diff,corr
+drop_blk == drop_vce+drop_dat+blck_vce+blck_dat,100000,100.0,0.0,1.0
+attempt == plcd_vce+plcd_dat,100000,100.0,0.0,1.0
+complete == comp_vce+comp_dat,100000,100.0,0.0,1.0
+ovrrev == vceovr+datovr,99643,99.8665,0.0,1.0
+totrev ≈ avgrev*months,100000,33.633,27.11,0.9734
+totmou ≈ avgmou*months,100000,4.067,426.985,0.9831
+adjrev ≈ totrev,100000,4.36,62.895,0.9985
+adjmou ≈ totmou,100000,75.742,27.0,0.9997
+adjqty ≈ totcalls,100000,73.944,11.0,0.9998
+avgrev ≈ adjrev/months,100000,0.103,4.2531,0.9777
+avgmou ≈ adjmou/months,100000,0.176,30.61,0.988
+avg3mou ≈ mou_Mean,99643,15.1029,25.5,0.9811
+avg3rev ≈ rev_Mean,99643,39.3485,1.5325,0.9273
+ccrndmou ≈ cc_mou,100000,56.764,0.0,0.9889
+peak_vce+opk_vce ≈ attempt,100000,15.451,11.3333,0.9529
+mou_peav+mou_opkv ≈ mou_Mean,99643,2.6404,110.2533,0.9219
+rev ≈ totmrc+ovrrev+(roam?),99643,21.8851,5.5425,0.9128

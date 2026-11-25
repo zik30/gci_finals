@@ -1,0 +1,335 @@
+====================================================================== 
+A. SHAPES / MEMORY
+Client: shape=(100000, 50)  deep memory=44.0 MB  dtypes={'str': 21, 'float64': 21, 'int64': 8}
+Record: shape=(100000, 51)  deep memory=40.8 MB  dtypes={'float64': 48, 'int64': 3}
+Columns shared by both files: ['Customer_ID']
+====================================================================== 
+B. KEYS & JOIN
+Client: Customer_ID dtype=int64 unique=True n_null=0 min=1000001 max=1100000 span=100000 contiguous=True monotonic_inc=True
+Record: Customer_ID dtype=int64 unique=True n_null=0 min=1000001 max=1100000 span=100000 contiguous=True monotonic_inc=True
+IDs in Client not in Record: 0;  in Record not in Client: 0;  intersection: 100000
+Row-order identical between files: True
+Merged shape (validate=1:1 passed): (100000, 100)
+AUC(Customer_ID -> churn) = 0.4753
+Churn rate by Customer_ID decile: [0.4925, 0.517, 0.4911, 0.503, 0.5248, 0.5511, 0.5367, 0.5078, 0.456, 0.3762]
+====================================================================== 
+C. MISSINGNESS
+Columns with any missing: 43 / 100
+numbcars            49.366
+dwllsize            38.308
+HHstatin            37.923
+ownrent             33.706
+dwlltype            31.909
+lor                 30.190
+income              25.436
+adults              23.019
+infobase            22.079
+hnd_webcap          10.189
+prizm_social_one     7.388
+avg6mou              2.839
+avg6qty              2.839
+avg6rev              2.839
+truck                1.732
+rv                   1.732
+kid11_15             1.732
+kid16_17             1.732
+marital              1.732
+forgntvl             1.732
+creditcd             1.732
+kid0_2               1.732
+kid3_5               1.732
+kid6_10              1.732
+ethnic               1.732
+change_mou           0.891
+change_rev           0.891
+hnd_price            0.847
+da_Mean              0.357
+totmrc_Mean          0.357
+ovrmou_Mean          0.357
+ovrrev_Mean          0.357
+datovr_Mean          0.357
+vceovr_Mean          0.357
+rev_Mean             0.357
+mou_Mean             0.357
+roam_Mean            0.357
+area                 0.040
+refurb_new           0.001
+eqpdays              0.001
+phones               0.001
+dualband             0.001
+models               0.001
+Rows with >=1 missing: 73.30%   complete rows: 26705
+
+Identical-NaN-mask blocks:
+ n_cols  n_rows_missing  churn_if_missing  churn_if_present                                                                                            cols
+      3            2839          0.402254          0.498348                                                                         avg6mou;avg6qty;avg6rev
+     11            1732          0.478637          0.495919               truck;rv;kid11_15;kid16_17;marital;forgntvl;creditcd;kid0_2;kid3_5;kid6_10;ethnic
+      2             891          0.760943          0.493235                                                                           change_mou;change_rev
+      9             357          0.686275          0.494937 da_Mean;totmrc_Mean;ovrmou_Mean;ovrrev_Mean;datovr_Mean;vceovr_Mean;rev_Mean;mou_Mean;roam_Mean
+      5               1          0.000000          0.495625                                                       refurb_new;eqpdays;phones;dualband;models
+====================================================================== 
+D. DUPLICATES
+Exact duplicate rows in Client (excl ID): 0
+Exact duplicate rows in Record (excl ID): 523
+Exact duplicate rows in merged (excl ID): 0
+Duplicate rows in merged excl ID & churn: 0
+
+Near-duplicate numeric pairs |spearman|>=0.95 (30k sample): 27
+              a               b  spearman
+       totcalls          adjqty    0.9995
+         totmou          adjmou    0.9994
+  plcd_vce_Mean    attempt_Mean    0.9993
+  peak_dat_Mean   mou_pead_Mean    0.9993
+  comp_vce_Mean   complete_Mean    0.9991
+   opk_dat_Mean   mou_opkd_Mean    0.9991
+  comp_dat_Mean   mou_cdat_Mean    0.9990
+  ccrndmou_Mean     cc_mou_Mean    0.9980
+    ovrmou_Mean     ovrrev_Mean    0.9978
+         totrev          adjrev    0.9958
+  plcd_vce_Mean   comp_vce_Mean    0.9921
+   attempt_Mean   complete_Mean    0.9921
+  plcd_vce_Mean   complete_Mean    0.9913
+  comp_vce_Mean    attempt_Mean    0.9913
+       mou_Mean         avg3mou    0.9827
+  custcare_Mean   ccrndmou_Mean    0.9818
+  recv_vce_Mean   inonemin_Mean    0.9816
+    ovrrev_Mean     vceovr_Mean    0.9769
+    ovrmou_Mean     vceovr_Mean    0.9762
+  custcare_Mean     cc_mou_Mean    0.9723
+iwylis_vce_Mean mouiwylisv_Mean    0.9687
+        avg3qty         avg6qty    0.9633
+        avg3mou         avg6mou    0.9607
+owylis_vce_Mean mouowylisv_Mean    0.9590
+       rev_Mean         avg3rev    0.9578
+  comp_vce_Mean   peak_vce_Mean    0.9549
+  peak_vce_Mean   complete_Mean    0.9538
+====================================================================== 
+E. NUMERIC PROFILE
+Most zero-inflated (pct_zero):
+col
+callfwdv_Mean    99.57
+recv_sms_Mean    99.13
+blck_dat_Mean    98.77
+drop_dat_Mean    97.40
+unan_dat_Mean    96.88
+forgntvl         94.20
+rv               91.74
+mou_pead_Mean    91.06
+peak_dat_Mean    91.06
+opk_dat_Mean     90.39
+mou_opkd_Mean    90.38
+comp_dat_Mean    86.61
+mou_cdat_Mean    86.61
+datovr_Mean      86.28
+plcd_dat_Mean    85.02
+truck            81.12
+threeway_Mean    73.44
+roam_Mean        68.90
+ccrndmou_Mean    55.69
+cc_mou_Mean      55.69
+
+Columns with negative values (pct):
+             pct_negative       min
+col                                
+change_rev         56.655 -1107.740
+change_mou         54.133 -3875.000
+eqpdays             0.133    -5.000
+totmrc_Mean         0.023   -26.915
+rev_Mean            0.005    -6.168
+avg6rev             0.003    -2.000
+
+Most skewed:
+col
+blck_dat_Mean    224.6
+roam_Mean        168.8
+recv_sms_Mean    168.4
+drop_dat_Mean    149.6
+callfwdv_Mean     90.7
+unan_dat_Mean     81.8
+change_rev        80.5
+mou_opkd_Mean     67.4
+uniqsubs          60.5
+datovr_Mean       58.0
+mou_cdat_Mean     49.3
+mou_pead_Mean     43.0
+custcare_Mean     32.0
+plcd_dat_Mean     30.3
+opk_dat_Mean      30.0
+
+Extreme tails (max / p99 > 5):
+                      p99        max  max_over_p99
+col                                               
+blck_dat_Mean        0.33     413.33       1240.00
+drop_dat_Mean        0.67     207.33        311.00
+roam_Mean           22.41    3685.20        164.45
+mou_opkd_Mean       20.99    2922.04        139.19
+unan_dat_Mean        0.67      81.67        122.50
+change_rev         121.88    9963.66         81.75
+datovr_Mean          5.26     423.54         80.44
+mou_cdat_Mean       38.19    3032.05         79.40
+mou_pead_Mean       15.45    1036.05         67.06
+plcd_dat_Mean       17.33     733.67         42.33
+change_mou         751.46   31219.25         41.54
+peak_dat_Mean        7.00     281.00         40.14
+uniqsubs             5.00     196.00         39.20
+opk_dat_Mean         8.00     309.67         38.71
+comp_dat_Mean       15.67     559.33         35.70
+custcare_Mean       20.33     675.33         33.21
+rev_Mean           227.89    3843.26         16.86
+da_Mean              9.65     159.39         16.51
+threeway_Mean        4.00      66.00         16.50
+ccrndmou_Mean       55.33     861.33         15.57
+actvsubs             4.00      53.00         13.25
+cc_mou_Mean         46.45     602.95         12.98
+inonemin_Mean      239.33    3086.67         12.90
+ovrmou_Mean        430.75    4320.75         10.03
+callwait_Mean       22.33     212.67          9.52
+mouiwylisv_Mean    191.50    1703.54          8.90
+recv_vce_Mean      385.00    3369.33          8.75
+blck_vce_Mean       46.67     385.33          8.26
+ovrrev_Mean        139.27    1102.40          7.92
+mouowylisv_Mean    230.00    1802.71          7.84
+drop_blk_Mean       70.67     489.67          6.93
+iwylis_vce_Mean     75.67     519.33          6.86
+avg3rev            238.00    1593.00          6.69
+vceovr_Mean        137.77     896.09          6.50
+adjrev            4290.87   27071.30          6.31
+totrev            4428.19   27321.50          6.17
+adjmou           40063.07  232855.10          5.81
+totmou           40411.50  233419.10          5.78
+adjqty           17519.17   98705.00          5.63
+drop_vce_Mean       41.34     232.67          5.63
+totcalls         17676.03   98874.00          5.59
+mou_Mean          2422.40   12206.75          5.04
+
+Numeric columns that are integer-valued (likely counts/codes): ['months', 'uniqsubs', 'actvsubs', 'totcalls', 'adjqty', 'avg3mou', 'avg3qty', 'avg3rev', 'avg6mou', 'avg6qty', 'avg6rev', 'phones', 'models', 'truck', 'rv', 'lor', 'adults', 'income', 'numbcars', 'forgntvl', 'eqpdays']
+====================================================================== 
+F. CATEGORICAL PROFILE
+Non-numeric columns: ['new_cell', 'crclscod', 'asl_flag', 'prizm_social_one', 'area', 'dualband', 'refurb_new', 'hnd_webcap', 'ownrent', 'dwlltype', 'marital', 'infobase', 'HHstatin', 'dwllsize', 'ethnic', 'kid0_2', 'kid3_5', 'kid6_10', 'kid11_15', 'kid16_17', 'creditcd']
+new_cell: nunique=3 NA=0  top: U=66914, Y=19301, N=13785
+crclscod: nunique=54 NA=0  top: AA=36509, A=16996, BA=12667, CA=8334, EA=6419, B=4110
+asl_flag: nunique=2 NA=0  top: N=86064, Y=13936
+prizm_social_one: nunique=5 NA=7388  top: S=32097, U=23613, C=17018, T=14989, nan=7388, R=4895
+area: nunique=19 NA=40  top: NEW YORK CITY AREA=11098, LOS ANGELES AREA=6636, DC/MARYLAND/VIRGINIA AREA=6567, MIDWEST AREA=6346, SOUTHWEST AREA=6187, ATLANTIC SOUTH AREA=6132
+dualband: nunique=4 NA=1  top: Y=72265, N=23196, T=4316, U=222, nan=1
+refurb_new: nunique=2 NA=1  top: N=85593, R=14406, nan=1
+hnd_webcap: nunique=3 NA=10189  top: WCMB=75733, WC=13843, nan=10189, UNKW=235
+ownrent: nunique=2 NA=33706  top: O=64284, nan=33706, R=2010
+dwlltype: nunique=2 NA=31909  top: S=48759, nan=31909, M=19332
+marital: nunique=5 NA=1732  top: U=37333, M=31052, S=17627, B=7116, A=5140, nan=1732
+infobase: nunique=2 NA=22079  top: M=77697, nan=22079, N=224
+HHstatin: nunique=6 NA=37923  top: C=39124, nan=37923, I=12352, A=4666, B=3246, G=1766
+dwllsize: nunique=15 NA=38308  top: A=47205, nan=38308, B=5205, C=1497, J=1430, O=1172
+ethnic: nunique=17 NA=1732  top: N=33389, H=13623, S=12747, U=10945, G=5914, Z=4425
+kid0_2: nunique=2 NA=1732  top: U=94256, Y=4012, nan=1732
+kid3_5: nunique=2 NA=1732  top: U=93572, Y=4696, nan=1732
+kid6_10: nunique=2 NA=1732  top: U=90195, Y=8073, nan=1732
+kid11_15: nunique=2 NA=1732  top: U=89454, Y=8814, nan=1732
+kid16_17: nunique=2 NA=1732  top: U=88304, Y=9964, nan=1732
+creditcd: nunique=2 NA=1732  top: Y=67234, N=31034, nan=1732
+====================================================================== 
+G. CONSISTENCY CHECKS (arithmetic identities)
+                                          check      n  pct_match_2pct  median_abs_diff  corr
+drop_blk == drop_vce+drop_dat+blck_vce+blck_dat 100000         100.000            0.000 1.000
+                   attempt == plcd_vce+plcd_dat 100000         100.000            0.000 1.000
+                  complete == comp_vce+comp_dat 100000         100.000            0.000 1.000
+                        ovrrev == vceovr+datovr  99643          99.867            0.000 1.000
+                         totrev ≈ avgrev*months 100000          33.633           27.110 0.973
+                         totmou ≈ avgmou*months 100000           4.067          426.985 0.983
+                                adjrev ≈ totrev 100000           4.360           62.895 0.998
+                                adjmou ≈ totmou 100000          75.742           27.000 1.000
+                              adjqty ≈ totcalls 100000          73.944           11.000 1.000
+                         avgrev ≈ adjrev/months 100000           0.103            4.253 0.978
+                         avgmou ≈ adjmou/months 100000           0.176           30.610 0.988
+                             avg3mou ≈ mou_Mean  99643          15.103           25.500 0.981
+                             avg3rev ≈ rev_Mean  99643          39.348            1.532 0.927
+                              ccrndmou ≈ cc_mou 100000          56.764            0.000 0.989
+                     peak_vce+opk_vce ≈ attempt 100000          15.451           11.333 0.953
+                   mou_peav+mou_opkv ≈ mou_Mean  99643           2.640          110.253 0.922
+                    rev ≈ totmrc+ovrrev+(roam?)  99643          21.885            5.542 0.913
+
+Logical-range anomalies:
+  eqpdays < 0: 133
+  eqpdays NA: 1
+  eqpdays/30.4 > months+1 (handset older than account): 0
+  actvsubs > uniqsubs: 0
+  actvsubs == 0: 81
+  rev_Mean < 0: 5
+  rev_Mean == 0: 12
+  totmrc_Mean < 0: 23
+  mou_Mean == 0: 1615
+  hnd_price == 0: 0
+  models > phones: 0
+  months < 6 (avg6 windows not fully observed): 0
+  change_mou NA: 891
+  avg6mou NA: 2839
+  adults NA: 23019
+====================================================================== 
+H. 'TEMPORAL' STRUCTURE (no calendar date in data)
+Columns whose name suggests time: ['months', 'eqpdays']
+months: {'count': 100000.0, 'mean': 18.83, 'std': 9.66, 'min': 6.0, '25%': 11.0, '50%': 16.0, '75%': 24.0, 'max': 61.0}
+eqpdays: {'count': 99999.0, 'mean': 391.93, 'std': 256.48, 'min': -5.0, '25%': 212.0, '50%': 342.0, '75%': 530.0, 'max': 1823.0}
+Top-10 most common tenure values (months): {11: 8029, 12: 6033, 13: 5651, 7: 4979, 14: 4552, 10: 4313, 9: 4066, 19: 3895, 15: 3835, 8: 3728}
+====================================================================== 
+I. LEAKAGE SCREEN (univariate AUC, 5-fold OOF target encoding for categoricals)
+            col type    auc  auc_sym  pct_missing
+        eqpdays  num 0.5740   0.5740        0.001
+      hnd_price  num 0.4415   0.5585        0.847
+    totmrc_Mean  num 0.4575   0.5425        0.357
+  mou_opkv_Mean  num 0.4587   0.5413        0.000
+  mou_cvce_Mean  num 0.4593   0.5407        0.000
+       mou_Mean  num 0.4605   0.5395        0.357
+     hnd_webcap  cat 0.5379   0.5379       10.189
+iwylis_vce_Mean  num 0.4638   0.5362        0.000
+mouiwylisv_Mean  num 0.4644   0.5356        0.000
+  complete_Mean  num 0.4644   0.5356        0.000
+   opk_vce_Mean  num 0.4644   0.5356        0.000
+  comp_vce_Mean  num 0.4646   0.5354        0.000
+  mou_peav_Mean  num 0.4655   0.5345        0.000
+        avg3mou  num 0.4663   0.5337        0.000
+   attempt_Mean  num 0.4664   0.5336        0.000
+  plcd_vce_Mean  num 0.4665   0.5335        0.000
+  peak_vce_Mean  num 0.4670   0.5330        0.000
+       crclscod  cat 0.5327   0.5327        0.000
+  mou_rvce_Mean  num 0.4683   0.5317        0.000
+mouowylisv_Mean  num 0.4686   0.5314        0.000
+owylis_vce_Mean  num 0.4690   0.5310        0.000
+     change_mou  num 0.4703   0.5297        0.891
+  custcare_Mean  num 0.4707   0.5293        0.000
+  ccrndmou_Mean  num 0.4714   0.5286        0.000
+  unan_vce_Mean  num 0.4715   0.5285        0.000
+Any feature with symmetric AUC > 0.70 (suspicious): []
+====================================================================== 
+J. TUTORIAL BASELINE EXTRACTION
+{
+  "n_cells": 46,
+  "target": "churn (left 31-60 days after observation date)",
+  "join": "record.merge(client, on='Customer_ID', how='inner')",
+  "drop_cols": [
+    "'Customer_ID'"
+  ],
+  "encoding": "LabelEncoder on astype(str) for object columns (NaN -> 'nan' category)",
+  "split": "train_test_split(     X, y, test_size=0.3, random_state=42, stratify=y )",
+  "model": "XGBClassifier(     n_estimators=300,     learning_rate=0.05,     max_depth=6,     eval_metric='logloss',     random_state=42, )",
+  "metrics_imported": "accuracy_score, confusion_matrix",
+  "reported_accuracy": "0.6368",
+  "reported_class_balance": [
+    [
+      "50438",
+      "49562"
+    ]
+  ],
+  "reported_eqpdays_means": [
+    [
+      "stayed",
+      "363.3"
+    ],
+    [
+      "churned",
+      "421.1"
+    ]
+  ],
+  "importance": "plot_importance(importance_type='gain', top 15)"
+}
+Reproduced class balance: {0: 50438, 1: 49562}  churn rate: 0.49562
+Reproduced eqpdays means stayed/churned: {0: 363.3, 1: 421.1}

@@ -1,0 +1,73 @@
+====================================================================== 
+1. TUTORIAL BASELINE (exact settings)
+{'model': 'tutorial_baseline', 'n_features': 98, 'accuracy': 0.6357, 'auc': 0.6938, 'precision': 0.6288, 'recall': 0.6468, 'f1': 0.6377, 'lift@10%': np.float64(1.5973), 'lift@20%': np.float64(1.4833)}
+Top-15 gain importance:
+ eqpdays          43.18
+months           33.34
+refurb_new       29.10
+mou_Mean         20.20
+hnd_price        18.67
+infobase         16.87
+uniqsubs         14.82
+totmrc_Mean      14.54
+asl_flag         14.45
+change_mou       14.09
+avgqty           13.18
+avgrev           13.13
+lor              12.95
+crclscod         12.35
+mou_cvce_Mean    12.00
+
+2. LEAKAGE: + Customer_ID
+{'model': 'baseline+Customer_ID', 'n_features': 99, 'accuracy': 0.6363, 'auc': 0.6957, 'precision': 0.63, 'recall': 0.645, 'f1': 0.6374, 'lift@10%': np.float64(1.6168), 'lift@20%': np.float64(1.4803)}
+
+3. TENURE-ONLY & small models
+{'model': 'months_only', 'n_features': 1, 'accuracy': 0.5602, 'auc': 0.5959, 'precision': 0.5465, 'recall': 0.6616, 'f1': 0.5986, 'lift@10%': np.float64(1.3175), 'lift@20%': np.float64(1.2402)}
+{'model': 'months+eqpdays', 'n_features': 2, 'accuracy': 0.5894, 'auc': 0.6203, 'precision': 0.568, 'recall': 0.7163, 'f1': 0.6336, 'lift@10%': np.float64(1.3363), 'lift@20%': np.float64(1.2694)}
+
+4. ADD EACH HYPOTHESIS FEATURE GROUP to baseline
+{'model': 'baseline+contract', 'n_features': 101, 'accuracy': 0.6389, 'auc': 0.6947, 'precision': 0.6332, 'recall': 0.6452, 'f1': 0.6391, 'lift@10%': np.float64(1.6006), 'lift@20%': np.float64(1.4813)}
+{'model': 'baseline+mnar_silent', 'n_features': 103, 'accuracy': 0.6368, 'auc': 0.6947, 'precision': 0.6305, 'recall': 0.6455, 'f1': 0.6379, 'lift@10%': np.float64(1.5959), 'lift@20%': np.float64(1.4813)}
+{'model': 'baseline+velocity', 'n_features': 103, 'accuracy': 0.639, 'auc': 0.697, 'precision': 0.6346, 'recall': 0.6404, 'f1': 0.6375, 'lift@10%': np.float64(1.6168), 'lift@20%': np.float64(1.4897)}
+{'model': 'baseline+quality_rates', 'n_features': 101, 'accuracy': 0.6361, 'auc': 0.694, 'precision': 0.6291, 'recall': 0.6476, 'f1': 0.6382, 'lift@10%': np.float64(1.6013), 'lift@20%': np.float64(1.4782)}
+{'model': 'baseline+plan_fit', 'n_features': 100, 'accuracy': 0.636, 'auc': 0.6936, 'precision': 0.6298, 'recall': 0.6444, 'f1': 0.637, 'lift@10%': np.float64(1.6154), 'lift@20%': np.float64(1.4735)}
+{'model': 'baseline+equipment', 'n_features': 100, 'accuracy': 0.6388, 'auc': 0.6941, 'precision': 0.6322, 'recall': 0.6486, 'f1': 0.6403, 'lift@10%': np.float64(1.5906), 'lift@20%': np.float64(1.4823)}
+{'model': 'baseline+household', 'n_features': 99, 'accuracy': 0.637, 'auc': 0.6949, 'precision': 0.6302, 'recall': 0.6478, 'f1': 0.6389, 'lift@10%': np.float64(1.6), 'lift@20%': np.float64(1.4725)}
+{'model': 'baseline+ALL_engineered', 'n_features': 119, 'accuracy': 0.6395, 'auc': 0.696, 'precision': 0.6348, 'recall': 0.6417, 'f1': 0.6383, 'lift@10%': np.float64(1.6249), 'lift@20%': np.float64(1.4863)}
+Top-20 gain importance with engineered features:
+ eqpdays                 61.60
+months                  39.25
+refurb_new              32.90
+inactive_lines          30.11
+mou_rel_chg             25.81
+hnd_price               20.00
+r_qty_3vL               17.66
+ovr_share               17.59
+contract_cliff_10_12    16.31
+asl_flag                16.30
+totmrc_Mean             15.16
+r_mou_3vL               14.30
+crclscod                13.80
+avgqty                  13.35
+lor                     13.04
+infobase                11.84
+change_rev              11.76
+kid16_17                11.43
+vceovr_Mean             11.27
+ovrmou_Mean             11.20
+
+5. DROP-GROUP ABLATION from full model
+{'model': 'full-drop_months+contract', 'n_features': 115, 'accuracy': 0.6333, 'auc': 0.691, 'precision': 0.6299, 'recall': 0.6308, 'f1': 0.6304, 'lift@10%': np.float64(1.6242), 'lift@20%': np.float64(1.483)}
+{'model': 'full-drop_eqpdays+equipment', 'n_features': 116, 'accuracy': 0.6336, 'auc': 0.6927, 'precision': 0.6324, 'recall': 0.6226, 'f1': 0.6274, 'lift@10%': np.float64(1.6168), 'lift@20%': np.float64(1.4813)}
+{'model': 'full-drop_velocity(change_*,avg*)', 'n_features': 109, 'accuracy': 0.6344, 'auc': 0.6866, 'precision': 0.6262, 'recall': 0.6507, 'f1': 0.6382, 'lift@10%': np.float64(1.5502), 'lift@20%': np.float64(1.4372)}
+
+6. AUC BY TENURE BAND (full model, test set)
+  tenure     n  churn    auc
+ (5, 10]  5436 0.3361 0.7091
+(10, 12]  4184 0.6484 0.6588
+(12, 24] 13018 0.5156 0.6540
+(24, 61]  7362 0.4913 0.6854
+
+7. PSEUDO-TEMPORAL SPLIT (train on lowest 70% Customer_ID, test on top 30%) vs random
+train churn 0.5166  test churn 0.4467
+{'model': 'full_ID_ordered_split', 'n_features': 119, 'accuracy': 0.6672, 'auc': 0.7237, 'precision': 0.6305, 'recall': 0.6157, 'f1': 0.623, 'lift@10%': np.float64(1.759), 'lift@20%': np.float64(1.6216)}
