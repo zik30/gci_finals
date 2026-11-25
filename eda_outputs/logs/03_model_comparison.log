@@ -1,0 +1,122 @@
+features: tutorial 98 | lightgbm 138 (22 categorical) | logreg 137 (109 numeric, 21 categorical, 7 raw flags)
+CV fold  1/15 done  (43s elapsed)
+CV fold  2/15 done  (86s elapsed)
+CV fold  3/15 done  (121s elapsed)
+CV fold  4/15 done  (179s elapsed)
+CV fold  5/15 done  (230s elapsed)
+CV fold  6/15 done  (278s elapsed)
+CV fold  7/15 done  (310s elapsed)
+CV fold  8/15 done  (339s elapsed)
+CV fold  9/15 done  (366s elapsed)
+CV fold 10/15 done  (396s elapsed)
+CV fold 11/15 done  (422s elapsed)
+CV fold 12/15 done  (456s elapsed)
+CV fold 13/15 done  (493s elapsed)
+CV fold 14/15 done  (521s elapsed)
+CV fold 15/15 done  (545s elapsed)
+ID split: train churn 0.5166 (n=70000), test churn 0.4467 (n=30000)
+
+====================================================================== 
+MODEL COMPARISON (CV = mean ± SD over 15 folds; ID split = single test set)
+           model     scheme             auc        accuracy              f1        lift@10%        lift@20%   precision@10%   precision@20%
+xgboost_tutorial     cv_5x3 0.6971 ± 0.0031 0.6415 ± 0.0026 0.6427 ± 0.0029 1.5941 ± 0.0208 1.4782 ± 0.0106 0.7901 ± 0.0103 0.7326 ± 0.0053
+        lightgbm     cv_5x3 0.7014 ± 0.0025 0.6427 ± 0.0017 0.6425 ± 0.0024 1.6208 ± 0.0131 1.4916 ± 0.0091 0.8033 ± 0.0065 0.7393 ± 0.0045
+          logreg     cv_5x3 0.6710 ± 0.0023 0.6227 ± 0.0029 0.6208 ± 0.0030 1.5154 ± 0.0186 1.4121 ± 0.0129 0.7511 ± 0.0092 0.6999 ± 0.0064
+xgboost_tutorial id_ordered          0.7188          0.6651          0.6182          1.7112          1.6078          0.7643          0.7182
+        lightgbm id_ordered          0.7225          0.6655          0.6300          1.7463          1.6224          0.7800          0.7247
+          logreg id_ordered          0.6867          0.6442          0.5901          1.6313          1.5347          0.7287          0.6855
+
+precision / recall (threshold 0.5):
+           model     scheme  precision_mean  recall_mean
+xgboost_tutorial     cv_5x3          0.6351       0.6504
+        lightgbm     cv_5x3          0.6373       0.6477
+          logreg     cv_5x3          0.6185       0.6232
+xgboost_tutorial id_ordered          0.6298       0.6069
+        lightgbm id_ordered          0.6226       0.6375
+          logreg id_ordered          0.6078       0.5735
+
+AUC BY TENURE BAND:
+band                            6-9   10-12   13-24     25+
+scheme     model                                           
+cv_5x3     xgboost_tutorial  0.6918  0.6986  0.6610  0.6867
+           lightgbm          0.6993  0.7038  0.6662  0.6901
+           logreg            0.6326  0.6499  0.6447  0.6605
+id_ordered xgboost_tutorial  0.6694  0.6994  0.6741  0.6444
+           lightgbm          0.6753  0.7081  0.6846  0.6332
+           logreg            0.6236  0.6505  0.6520  0.5992
+CV SD of band AUC:
+band                 6-9   10-12   13-24     25+
+model                                           
+xgboost_tutorial  0.0117  0.0076  0.0054  0.0083
+lightgbm          0.0127  0.0081  0.0053  0.0074
+logreg            0.0107  0.0072  0.0066  0.0085
+
+AUC WITHIN EXACT CLIFF MONTHS (isolates the cliff from month 10):
+window                       month 10  month 11  month 12  months 11-12
+scheme     model                                                       
+cv_5x3     xgboost_tutorial    0.7190    0.6480    0.6636        0.6555
+           lightgbm            0.7263    0.6529    0.6728        0.6623
+           logreg              0.6345    0.6270    0.6506        0.6208
+id_ordered xgboost_tutorial    0.6909    0.6410    0.6556        0.6471
+           lightgbm            0.7047    0.6489    0.6660        0.6562
+           logreg              0.6224    0.6383    0.6524        0.6398
+mean fit seconds per CV fold: {'xgboost_tutorial': np.float64(15.05), 'lightgbm': np.float64(5.26), 'logreg': np.float64(15.76)}
+
+Best ranking model on ID split by lift@10%: lightgbm (xgboost_tutorial=1.7112, lightgbm=1.7463, logreg=1.6313)
+
+GROUPED PERMUTATION IMPORTANCE (lightgbm, ID test set, base AUC 0.7225; joint permutation, 5 repeats):
+level                name               group  n_features  auc_drop_mean  auc_drop_std
+group            Contract            Contract           6         0.0615        0.0009
+group            Velocity            Velocity          20         0.0531        0.0015
+group            Plan fit            Plan fit          14         0.0227        0.0010
+group           Equipment           Equipment          11         0.0217        0.0015
+group         Acquisition         Acquisition           8         0.0200        0.0005
+group Demographics & area Demographics & area          22         0.0142        0.0008
+group           Household           Household           4         0.0068        0.0004
+group             Quality             Quality          16         0.0056        0.0004
+group         Usage level         Usage level          28         0.0037        0.0005
+group         MNAR/silent         MNAR/silent           9         0.0002        0.0001
+
+TOP-15 FEATURES:
+  level         name               group  auc_drop_mean  auc_drop_std
+feature       months            Contract         0.0434        0.0013
+feature  mou_rel_chg            Velocity         0.0190        0.0014
+feature      eqpdays           Equipment         0.0107        0.0006
+feature  totmrc_Mean            Plan fit         0.0101        0.0004
+feature ladder_slope            Velocity         0.0089        0.0008
+feature  cliff_10_12            Contract         0.0061        0.0005
+feature    hnd_price         Acquisition         0.0048        0.0006
+feature  days_to_365           Equipment         0.0037        0.0003
+feature     asl_flag         Acquisition         0.0036        0.0003
+feature   change_rev            Velocity         0.0034        0.0005
+feature          lor Demographics & area         0.0032        0.0004
+feature         area Demographics & area         0.0032        0.0005
+feature     crclscod         Acquisition         0.0031        0.0008
+feature     rev_Mean            Plan fit         0.0030        0.0004
+feature       ethnic Demographics & area         0.0027        0.0002
+
+Logit design: 225 columns after removing duplicates/constant and 11 rank-deficient columns ['missingindicator_change_mou', 'missingindicator_avg6mou', 'missingindicator_truck', 'dualband_infrequent_sklearn', 'hnd_webcap_WCMB', 'marital_NA', 'kid0_2_Y', 'kid3_5_Y']
+
+H1–H4 FLAG ODDS RATIOS — spec=executive (converged=True, pseudo-R2=0.0286):
+                                                  term     OR  ci_lo  ci_hi      p  n_flagged
+                                           cliff_10_12 2.0654 1.9892 2.1445 0.0000      18375
+                                          collapse_3vL 1.6807 1.5987 1.7669 0.0000      10580
+                                       old_handset_365 1.7374 1.6792 1.7976 0.0000      45316
+                                        long_tenure_24 0.9277 0.8845 0.9731 0.0021      27018
+                                            old_x_long 1.1219 1.0554 1.1926 0.0002      17350
+                                            silent_now 2.1079 1.8532 2.3976 0.0000       1972
+                                           miss_change 2.6990 2.2795 3.1958 0.0000        891
+old_handset_365 within tenure>=24 (main + interaction) 1.9492 1.8500 2.0536 0.0000      17350
+
+H1–H4 FLAG ODDS RATIOS — spec=full_features_diagnostic (converged=True, pseudo-R2=0.0704):
+                                                  term     OR  ci_lo  ci_hi      p  n_flagged
+                                           cliff_10_12 2.3878 2.1479 2.6545 0.0000      18375
+                                          collapse_3vL 1.1678 1.0908 1.2503 0.0000      10580
+                                       old_handset_365 0.6156 0.5161 0.7341 0.0000      45316
+                                        long_tenure_24 0.6837 0.5187 0.9011 0.0070      27018
+                                            old_x_long 1.0183 0.9193 1.1280 0.7282      17350
+                                            silent_now 1.4703 1.1706 1.8466 0.0009       1972
+                                           miss_change 3.3362 2.6445 4.2089 0.0000        891
+old_handset_365 within tenure>=24 (main + interaction) 0.6268 0.5145 0.7637 0.0000      17350
+
+TOTAL RUNTIME: 744 s

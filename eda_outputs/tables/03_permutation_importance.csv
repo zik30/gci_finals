@@ -1,0 +1,26 @@
+level,name,group,n_features,auc_drop_mean,auc_drop_std,model,base_auc
+group,Contract,Contract,6.0,0.06145,0.00086,lightgbm,0.72253
+group,Velocity,Velocity,20.0,0.05311,0.00151,lightgbm,0.72253
+group,Plan fit,Plan fit,14.0,0.02274,0.00104,lightgbm,0.72253
+group,Equipment,Equipment,11.0,0.02166,0.00146,lightgbm,0.72253
+group,Acquisition,Acquisition,8.0,0.02001,0.0005,lightgbm,0.72253
+group,Demographics & area,Demographics & area,22.0,0.01422,0.00084,lightgbm,0.72253
+group,Household,Household,4.0,0.00675,0.00045,lightgbm,0.72253
+group,Quality,Quality,16.0,0.00563,0.00036,lightgbm,0.72253
+group,Usage level,Usage level,28.0,0.00371,0.00053,lightgbm,0.72253
+group,MNAR/silent,MNAR/silent,9.0,0.00024,0.00012,lightgbm,0.72253
+feature,months,Contract,,0.04341,0.0013,lightgbm,0.72253
+feature,mou_rel_chg,Velocity,,0.01904,0.00141,lightgbm,0.72253
+feature,eqpdays,Equipment,,0.01072,0.00059,lightgbm,0.72253
+feature,totmrc_Mean,Plan fit,,0.01014,0.00036,lightgbm,0.72253
+feature,ladder_slope,Velocity,,0.00886,0.0008,lightgbm,0.72253
+feature,cliff_10_12,Contract,,0.00611,0.00049,lightgbm,0.72253
+feature,hnd_price,Acquisition,,0.00483,0.00056,lightgbm,0.72253
+feature,days_to_365,Equipment,,0.0037,0.00028,lightgbm,0.72253
+feature,asl_flag,Acquisition,,0.00361,0.00029,lightgbm,0.72253
+feature,change_rev,Velocity,,0.00339,0.00046,lightgbm,0.72253
+feature,lor,Demographics & area,,0.00318,0.00036,lightgbm,0.72253
+feature,area,Demographics & area,,0.00317,0.0005,lightgbm,0.72253
+feature,crclscod,Acquisition,,0.00306,0.00084,lightgbm,0.72253
+feature,rev_Mean,Plan fit,,0.00295,0.00039,lightgbm,0.72253
+feature,ethnic,Demographics & area,,0.00272,0.00016,lightgbm,0.72253

@@ -1,0 +1,25 @@
+model,scheme,window,auc_mean,auc_std,n_per_fold
+xgboost_tutorial,cv_5x3,month 10,0.719,0.0194,862.6
+xgboost_tutorial,cv_5x3,month 11,0.648,0.0126,1605.8
+xgboost_tutorial,cv_5x3,month 12,0.6636,0.0141,1206.6
+xgboost_tutorial,cv_5x3,months 11-12,0.6555,0.0104,2812.4
+lightgbm,cv_5x3,month 10,0.7263,0.014,862.6
+lightgbm,cv_5x3,month 11,0.6529,0.0134,1605.8
+lightgbm,cv_5x3,month 12,0.6728,0.0144,1206.6
+lightgbm,cv_5x3,months 11-12,0.6623,0.0109,2812.4
+logreg,cv_5x3,month 10,0.6345,0.0165,862.6
+logreg,cv_5x3,month 11,0.627,0.0134,1605.8
+logreg,cv_5x3,month 12,0.6506,0.0164,1206.6
+logreg,cv_5x3,months 11-12,0.6208,0.0101,2812.4
+xgboost_tutorial,id_ordered,month 10,0.6909,,2935.0
+xgboost_tutorial,id_ordered,month 11,0.641,,4664.0
+xgboost_tutorial,id_ordered,month 12,0.6556,,3210.0
+xgboost_tutorial,id_ordered,months 11-12,0.6471,,7874.0
+lightgbm,id_ordered,month 10,0.7047,,2935.0
+lightgbm,id_ordered,month 11,0.6489,,4664.0
+lightgbm,id_ordered,month 12,0.666,,3210.0
+lightgbm,id_ordered,months 11-12,0.6562,,7874.0
+logreg,id_ordered,month 10,0.6224,,2935.0
+logreg,id_ordered,month 11,0.6383,,4664.0
+logreg,id_ordered,month 12,0.6524,,3210.0
+logreg,id_ordered,months 11-12,0.6398,,7874.0

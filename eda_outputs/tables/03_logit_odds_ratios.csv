@@ -1,0 +1,17 @@
+spec,term,OR,ci_lo,ci_hi,p,n_flagged,converged,pseudo_r2,adjusted_for
+executive,cliff_10_12,2.06541,1.98921,2.14454,0.0,18375,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,collapse_3vL,1.68074,1.59873,1.76694,0.0,10580,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,old_handset_365,1.73737,1.67921,1.79755,0.0,45316,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,long_tenure_24,0.92772,0.88448,0.97308,0.00207,27018,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,old_x_long,1.1219,1.05536,1.19264,0.00023,17350,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,silent_now,2.10792,1.85321,2.39764,0.0,1972,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,miss_change,2.69903,2.27949,3.19577,0.0,891,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+executive,old_handset_365 within tenure>=24 (main + interaction),1.94916,1.85002,2.05362,0.0,17350,True,0.02865,other H flags + log1p(mou_Mean) + log1p(rev_Mean); full data n=100000
+full_features_diagnostic,cliff_10_12,2.38782,2.14792,2.65451,0.0,18375,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,collapse_3vL,1.16782,1.09081,1.25027,1e-05,10580,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,old_handset_365,0.61556,0.51614,0.73413,0.0,45316,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,long_tenure_24,0.68369,0.51873,0.90111,0.00695,27018,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,old_x_long,1.0183,0.9193,1.12796,0.72817,17350,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,silent_now,1.47025,1.17058,1.84664,0.00092,1972,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,miss_change,3.33621,2.64446,4.2089,0.0,891,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
+full_features_diagnostic,old_handset_365 within tenure>=24 (main + interaction),0.62683,0.51447,0.76373,0.0,17350,True,0.07045,"all other logistic-regression features (225 design columns), full data n=100000"
