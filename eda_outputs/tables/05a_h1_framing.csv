@@ -1,0 +1,6 @@
+row_type,window,n,churn_rate,wilson_lo,wilson_hi,share_of_base,share_of_churners,share_of_churned_rev,diff_pp,diff_ci_lo_pp,diff_ci_hi_pp,rate_ratio,cohen_h,or_unadjusted,or_adjusted,or_ci_lo,or_ci_hi,or_p,logit_n,logit_controls
+window,6-9,14068,0.318311,0.310664,0.326057,0.14068,0.090351,0.102703,,,,,,,,,,,,
+window,10-12,18375,0.582204,0.575056,0.589317,0.18375,0.215851,0.214457,,,,,,,,,,,,
+window,13-24,42868,0.517799,0.513067,0.522527,0.42868,0.447863,0.45228,,,,,,,,,,,,
+window,25+,24689,0.493702,0.487467,0.499939,0.24689,0.245934,0.23056,,,,,,,,,,,,
+contrast,10-12 vs 6-9,32443,,,,,,,26.389302,25.32333,27.43698,1.829041,0.537049,2.986479,2.95448,2.821152,3.094108,0.0,32427.0,"log1p(mou_Mean), log1p(rev_Mean); months 6-12 only"

@@ -1,0 +1,10 @@
+cores visible: 12 | X_train (70000, 98) | X_test (30000, 98)
+xgboost_tutorial   fit seconds (3 runs): 3.68, 18.09, 12.77  -> median 12.77
+lightgbm           fit seconds (3 runs): 2.02, 1.91, 1.90  -> median 1.91
+logreg             fit seconds (3 runs): 3.50, 3.69, 3.31  -> median 3.50
+xgboost predict_proba on test set: median 0.032 s
+
+ESTIMATE FOR BLOCK 3
+  fits: (sum of medians 18.18 s) x 16 = 291 s = 4.8 min
+  permutation importance: 0.032 s x 5 repeats x 121 features x 3 models = 58 s = 1.0 min (XGBoost predict time used as proxy for all 3 models)
+  TOTAL ≈ 5.8 min  -> recommendation: LAPTOP (<15 min)

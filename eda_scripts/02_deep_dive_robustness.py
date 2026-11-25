@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-from common import C_CHURN, C_STAY, INK2, load_merged, save_table, savefig, setup_plot
+from common import C_CHURN, C_STAY, INK2, cohen_h, load_merged, save_table, savefig, setup_plot
 
 df = load_merged()
 plt = setup_plot()
@@ -61,7 +61,8 @@ for f in flags:
     churned_rev = d.rev[(d[f] == 1) & (d.churn == 1)].sum()
     rows.append({"flag": f, "n_flagged": n, "share": n / len(d), "churn_flagged": d.churn[d[f] == 1].mean(),
                  "churn_rest": d.churn[d[f] == 0].mean(), "diff_pp": diff * 100, "ci_lo_pp": lo * 100,
-                 "ci_hi_pp": hi * 100, "share_of_total_rev": revshare, "churned_rev_month": churned_rev})
+                 "ci_hi_pp": hi * 100, "cohen_h": cohen_h(d.churn[d[f] == 1].mean(), d.churn[d[f] == 0].mean()),
+                 "share_of_total_rev": revshare, "churned_rev_month": churned_rev})
 B = pd.DataFrame(rows).sort_values("diff_pp", ascending=False)
 save_table(B.round(4), "02h_bootstrap_flag_effects", index=False)
 print(B.round(4).to_string(index=False))

@@ -1,0 +1,18 @@
+====================================================================== 
+T1. NON-OVERLAPPING TENURE WINDOWS
+row_type window     n  churn_rate  wilson_lo  wilson_hi  share_of_base  share_of_churners  share_of_churned_rev
+  window    6-9 14068      0.3183     0.3107     0.3261         0.1407             0.0904                0.1027
+  window  10-12 18375      0.5822     0.5751     0.5893         0.1838             0.2159                0.2145
+  window  13-24 42868      0.5178     0.5131     0.5225         0.4287             0.4479                0.4523
+  window    25+ 24689      0.4937     0.4875     0.4999         0.2469             0.2459                0.2306
+Check: shares sum to 1.0 / 1.0 / 1.0
+
+====================================================================== 
+SLIDE CONTRAST: 10-12 vs 6-9
+churn 10-12 = 0.5822 (n=18375)   churn 6-9 = 0.3183 (n=14068)
+difference = +26.39 pp   bootstrap 95% CI [25.32, 27.44] (2,000 resamples)
+ratio of churn rates = 1.829x   Cohen's h = 0.537
+Logit on months 6-12 (n=32427, dropped 16 rows with missing usage/revenue):
+   unadjusted OR = 2.986   adjusted OR (log usage, log revenue) = 2.954  95% CI [2.821, 3.094]  p = 0.00e+00
+
+Saved /home/user/Desktop/data-science/Final_Assignment/eda_outputs/tables/05a_h1_framing.csv

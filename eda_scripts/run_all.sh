@@ -9,3 +9,4 @@ for s in 01_audit 02_deep_dive_id_missing 02_deep_dive_tenure_equipment 02_deep_
          02_deep_dive_signal_check; do
   echo ">> $s"; $PY eda_scripts/$s.py 2>&1 | grep -v Warning > eda_outputs/logs/$s.log
 done
+echo ">> 99_independent_check"; $PY eda_scripts/99_independent_check.py telecom 2>&1 | grep -v Warning > eda_outputs/logs/99_independent_check.log
