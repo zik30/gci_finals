@@ -1,0 +1,2 @@
+rule1_higher_median,rule2_bands_overlap,recommended,riskdep_higher_median,riskdep_reverses
+B,True,B,B,False

@@ -1,0 +1,8 @@
+input,source,low_value,high_value,net_at_low,net_at_high,base_net,swing
+"π, real monthly churn (carrier range 0.92–0.94%)","S1 (Verizon 0.94%, AT&T 0.92%; ASSUMPTION: monthly)",0.0092,0.0094,-661625.07180231,-661276.7494292576,-661463.1623256638,348.3223730523605
+Margin m (35.3–55.3%),S9 (Verizon Consumer segment EBITDA margin 3Q26) ±10 pp,0.353,0.553,-664401.1809393585,-658525.143711969,-661463.1623256638,5876.037227389519
+Months protected L (6–24),ASSUMPTION (months of revenue one save protects),6.0,24.0,-668117.7744856824,-648153.9380056267,-661463.1623256638,19963.836480055703
+Save rate s (5–30%),S2-derived (prepaid proxy) / ASSUMPTION for range,0.05,0.3,-670680.5081047533,-650221.1154000155,-661463.1623256638,20459.39270473784
+"π, Company-A range (0.5–2.0%)",ASSUMPTION (Company A may differ from the big carriers),0.005,0.02,-668370.5440292092,-644604.2816783395,-661463.1623256638,23766.262350869714
+"Offer cost, flat (\$25–\$100 one-off)",ASSUMPTION (alternative: flat one-off $ per contact),25.0,100.0,-236690.77568002572,-986690.7756802142,-661463.1623256638,750000.0000001885
+Offer cost (5–20% of ARPU × 12),"ASSUMPTION (offer cost = share of ARPU x 12, per contact)",0.05,0.2,-324076.96900281333,-1336235.5489713647,-661463.1623256638,1012158.5799685514

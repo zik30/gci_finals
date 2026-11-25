@@ -1,0 +1,8 @@
+input,value,low,high,source
+pi,0.0093,0.0092,0.0094,"S1 (Verizon 0.94%, AT&T 0.92%; ASSUMPTION: monthly)"
+pi_wide,0.0093,0.005,0.02,ASSUMPTION (Company A may differ from the big carriers)
+s,0.1626297577854671,0.05,0.3,S2-derived (prepaid proxy) / ASSUMPTION for range
+m,0.453,0.353,0.553,S9 (Verizon Consumer segment EBITDA margin 3Q26) ±10 pp
+L,12.0,6.0,24.0,ASSUMPTION (months of revenue one save protects)
+c_pct,0.1,0.05,0.2,"ASSUMPTION (offer cost = share of ARPU x 12, per contact)"
+c_flat,,25.0,100.0,ASSUMPTION (alternative: flat one-off $ per contact)
