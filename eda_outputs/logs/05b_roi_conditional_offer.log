@@ -1,0 +1,53 @@
+== Base case ==
+         approach  k_share           N  E_churners   E_stayers    arpu  E_churners_riskdep   saves  deadweight  c_offer        cost       value          net     roi  net_riskdep  net_change_riskdep  value_riskdep
+    B. Model only   0.0500  5,000.0000    172.6135  4,827.3865 54.2663            151.7798 28.0670    241.3693  65.1195 20,045.5581 16,559.0188  -3,486.5394 -0.1739  -5,264.5423         -1,778.0029    14,560.4199
+    B. Model only   0.1000 10,000.0000    267.7301  9,732.2699 56.2310            235.0467 43.5329    486.6135  67.4772 40,772.8159 26,613.5780 -14,159.2379 -0.3473 -17,049.5168         -2,890.2789    23,364.7037
+    B. Model only   0.2000 20,000.0000    418.6332 19,581.3668 57.5321            368.9660 68.0698    979.0683  69.0385 82,292.8695 42,576.8900 -39,715.9795 -0.4826 -44,209.8124         -4,493.8329    37,525.5096
+   A. Window only   0.1000 10,000.0000    130.8252  9,869.1748 58.9058            102.4660 21.2722    493.4587  70.6870 41,384.7610 13,623.2119 -27,761.5491 -0.6708 -30,388.7256         -2,627.1764    10,670.0831
+D. Window + model   0.1000 10,000.0000    178.4867  9,821.5133 58.9990            152.9046 29.0219    491.0757  70.7988 41,822.2734 18,615.7461 -23,206.5272 -0.5549 -25,580.1817         -2,373.6545    15,947.5936
+
+== Frontier summary (B, k = 10%) ==
+                                       0
+base_c_offer                     67.4772
+base_a                            0.0500
+base_net                    -14,159.2379
+breakeven_c_offer_at_base_a      40.7691
+breakeven_a_at_base_c_offer       0.0284
+breakeven_c_offer_at_a0         496.4882
+value                        26,613.5780
+contact_cost_total            5,000.0000
+
+== Monte Carlo (B) ==
+     approach  k_share    median_net       p10_net      p90_net  p_net_gt0      mean_net  median_roi  best_k_by_median_net
+B. Model only   0.0500  -26,977.4298  -76,847.4267   1,886.4687     0.1184  -32,673.5998     -0.6415                  True
+B. Model only   0.1000  -61,988.0937 -165,530.7005  -5,166.4400     0.0761  -74,615.5592     -0.7171                 False
+B. Model only   0.2000 -136,045.7717 -349,178.7668 -24,057.1480     0.0455 -163,580.4053     -0.7767                 False
+
+== Tornado (B, k = 10%) ==
+                                  input                                                        source  low_value  high_value   net_at_low   net_at_high     base_net        swing
+          π, carrier range (0.92–0.94%)                                      S1 (ASSUMPTION: monthly)     0.0092      0.0094 -14,418.7268  -13,894.3610 -14,159.2379     524.3658
+                      Margin m (35–55%)              S9 (Verizon Consumer segment EBITDA margin 3Q26)     0.3500      0.5500 -20,210.4488   -8,460.5247 -14,159.2379  11,749.9241
+             Months protected L (12–36) ASSUMPTION; upper bound anchored by S4 (36-month device term)    12.0000     36.0000 -27,466.0269     -852.4489 -14,159.2379  26,613.5780
+                    Save rate s (5–30%)             S2-derived (prepaid proxy) / ASSUMPTION for range     0.0500      0.3000 -30,554.8623    5,847.5009 -14,159.2379  36,402.3632
+          π, Company-A range (0.5–2.0%)                             ASSUMPTION (Company A may differ)     0.0050      0.0200 -25,465.0004   13,432.7381 -14,159.2379  38,897.7385
+    Offer per acceptor, flat ($25–$100)             ASSUMPTION (alternative flat credit per acceptor)    25.0000    100.0000   8,359.9178  -31,401.0631 -14,159.2379  39,760.9808
+                Contact cost ($0.05–$5)                    ASSUMPTION ($0.05 SMS to $5 outbound call)     0.0500      5.0000  -9,659.2379  -59,159.2379 -14,159.2379  49,500.0000
+    Offer per acceptor (0.3–2.4 × ARPU) ASSUMPTION (offer per acceptor, x ARPU; 1.2 = 10% off x 12 m)     0.3000      2.4000  12,670.3741  -49,932.0538 -14,159.2379  62,602.4278
+Claim rate of loyal customers a (0–20%)               ASSUMPTION (share of loyal customers who claim)     0.0000      0.2000  18,676.0970 -112,665.2425 -14,159.2379 131,341.3395
+
+== Small-k diagnostic (base case) ==
+ k_share          N  E_churners  precision_real    arpu   saves  deadweight         net     roi
+  0.0050   500.0000     35.8024          0.0716 40.0328  5.8215     23.2099    889.0720  0.5406
+  0.0100 1,000.0000     61.5659          0.0616 42.5374 10.0106     46.9217  1,223.4728  0.3592
+  0.0200 2,000.0000     99.0571          0.0495 47.1017 16.1067     95.0471    965.4301  0.1326
+  0.0300 3,000.0000    126.0028          0.0420 51.2115 20.4881    143.6999   -182.8098 -0.0158
+  0.0500 5,000.0000    172.6135          0.0345 54.2663 28.0670    241.3693 -3,486.5394 -0.1739
+
+== Naive vs conditional ==
+                                                                     design  L_months   contacted  paid_offers         cost       value           net     roi
+Naive: discount (1.2 x ARPU) to everyone contacted (Sprint 1-4, 05_roi.csv)        12 10,000.0000  10,000.0000 674,772.3866 13,309.2243 -661,463.1623 -0.9803
+    Conditional: $0.50 contact + 1.2 x ARPU only to acceptors (same L = 12)        12 10,000.0000     530.1464  40,772.8159 13,306.7890  -27,466.0269 -0.6736
+                                            Conditional: base case (L = 24)        24 10,000.0000     530.1464  40,772.8159 26,613.5780  -14,159.2379 -0.3473
+
+best k by median MC net: 5%
+TOTAL RUNTIME: 0.9 s
